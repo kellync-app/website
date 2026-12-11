@@ -1,7 +1,7 @@
 ---
 title: "What I Learned From Our Championship"
 tags: [Coaching, Water Polo, Leadership]
-image: /assets/images/posts/d2 celebration.jpg
+image: /assets/images/posts/d2 celebration.JPG
 ---
 
 What an amazing season, what an amazing team, what an amazing family.  This year at St. John Bosco our water polo team finished the mission, the goal of winning a CIF Championship.  What coach Lee started four years ago has come to fruition on my third year joining him on the staff and the second year that three-time Olympian Jeff Powers has returned to coaching the kids at Bosco.
