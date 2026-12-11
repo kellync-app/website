@@ -1,5 +1,5 @@
 ---
-title: "What I Learned From Our Championship"
+title: "Championship Season Complete!"
 tags: [Coaching, Water Polo, Leadership]
 image: /assets/images/posts/d2 celebration.JPG
 description: "What an amazing season, what an amazing team, what an amazing family."
