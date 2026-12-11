@@ -1,0 +1,117 @@
+---
+layout: default
+title: Write a post
+permalink: /write/
+noindex: true
+sitemap: false
+---
+<header class="page-head">
+  <div class="wrap">
+    <h1>Write a post</h1>
+    <p class="lede">Fill this in and GitHub opens with your new post ready to write. Only you can publish, because saving requires your GitHub login.</p>
+  </div>
+</header>
+
+<section class="wrap writer">
+  <form id="post-form" class="writer-form" novalidate>
+    <label for="post-title">Title</label>
+    <input id="post-title" name="title" type="text" required placeholder="What I learned from our championship season">
+
+    <label for="post-date">Date</label>
+    <input id="post-date" name="date" type="date" required>
+
+    <label for="post-tags">Topics <span class="hint">separate with commas</span></label>
+    <input id="post-tags" name="tags" type="text" placeholder="coaching, water polo">
+
+    <label for="post-image">Cover photo <span class="hint">optional, a file you uploaded to assets/images/posts/</span></label>
+    <input id="post-image" name="image" type="text" placeholder="team-photo.jpg">
+
+    <label for="post-body">Start writing <span class="hint">optional, you can also write in GitHub</span></label>
+    <textarea id="post-body" name="body" rows="8" placeholder="Your first paragraph..."></textarea>
+
+    <p class="form-error" id="form-error" role="alert" hidden>Add a title to create the post.</p>
+    <p class="writer-actions">
+      <button class="button button-primary" type="submit">Open in GitHub</button>
+      <button class="button button-secondary" type="button" id="copy-post">Copy post text</button>
+    </p>
+    <p class="copy-status" id="copy-status" role="status"></p>
+  </form>
+
+  <aside class="writer-help">
+    <h2>How publishing works</h2>
+    <ol>
+      <li>Click <strong>Open in GitHub</strong>. Your post opens in GitHub's editor with the file name filled in.</li>
+      <li>Write or finish your post. Use the <strong>Preview</strong> tab to check it.</li>
+      <li>Click <strong>Commit changes</strong>, then <strong>Commit changes</strong> again in the box that appears.</li>
+      <li>Your post is live on the blog in about a minute.</li>
+    </ol>
+    <h2>Handy formatting</h2>
+    <dl class="format-help">
+      <dt><code>## A heading</code></dt><dd>Section heading</dd>
+      <dt><code>**bold**</code>, <code>*italic*</code></dt><dd>Emphasis</dd>
+      <dt><code>- item</code></dt><dd>Bulleted list</dd>
+      <dt><code>[words](https://link.com)</code></dt><dd>Link</dd>
+      <dt><code>![caption](/assets/images/posts/photo.jpg)</code></dt><dd>Photo in the post</dd>
+    </dl>
+    <p><a href="https://github.com/{{ site.github_repo }}/tree/{{ site.github_branch }}/_posts">Edit or delete an existing post</a></p>
+    <p><a href="https://github.com/{{ site.github_repo }}/upload/{{ site.github_branch }}/assets/images/posts">Upload photos for posts</a></p>
+  </aside>
+</section>
+
+<script>
+(function () {
+  var repo = "{{ site.github_repo }}";
+  var branch = "{{ site.github_branch }}";
+  var form = document.getElementById("post-form");
+  var dateInput = document.getElementById("post-date");
+  var err = document.getElementById("form-error");
+  var status = document.getElementById("copy-status");
+
+  var now = new Date();
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  dateInput.value = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+  function slugify(text) {
+    return text.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "post";
+  }
+
+  function build() {
+    var title = form.title.value.trim();
+    if (!title) { err.hidden = false; form.title.focus(); return null; }
+    err.hidden = true;
+    var tags = form.tags.value.split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+    var image = form.image.value.trim();
+    if (image && image.indexOf("/") === -1) { image = "/assets/images/posts/" + image; }
+    var lines = ["---", "title: \"" + title.replace(/"/g, '\\"') + "\""];
+    lines.push("tags: [" + tags.join(", ") + "]");
+    if (image) { lines.push("image: " + image); }
+    lines.push("---", "", form.body.value.trim() || "Write your post here.", "");
+    return {
+      filename: (dateInput.value || "") + "-" + slugify(title) + ".md",
+      text: lines.join("\n")
+    };
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var post = build();
+    if (!post) return;
+    var url = "https://github.com/" + repo + "/new/" + branch + "/_posts" +
+      "?filename=" + encodeURIComponent(post.filename) +
+      "&value=" + encodeURIComponent(post.text);
+    window.open(url, "_blank", "noopener");
+  });
+
+  document.getElementById("copy-post").addEventListener("click", function () {
+    var post = build();
+    if (!post) return;
+    var payload = "File name: " + post.filename + "\n\n" + post.text;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(payload).then(function () {
+        status.textContent = "Copied. Name the new file " + post.filename + " in the _posts folder.";
+      }, function () { status.textContent = "Copy didn't work in this browser. Use Open in GitHub instead."; });
+    }
+  });
+})();
+</script>

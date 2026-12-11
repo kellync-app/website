@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<header class="page-head post-head">
+  <div class="wrap">
+    <p class="back"><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% if page.tags.size > 0 %}
+        <span class="tag-list">
+          {% for tag in page.tags %}<a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
+        </span>
+      {% endif %}
+    </p>
+  </div>
+</header>
+<article class="wrap prose post-body">
+  {% if page.image and page.image != '/assets/images/og-default.png' %}
+    <figure class="post-cover">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+    </figure>
+  {% endif %}
+{{ content }}
+</article>
+<nav class="wrap post-nav" aria-label="More posts">
+  {% if page.previous %}
+    <a class="post-nav-link" href="{{ page.previous.url | relative_url }}"><span>Older post</span>{{ page.previous.title }}</a>
+  {% else %}<span></span>{% endif %}
+  {% if page.next %}
+    <a class="post-nav-link next" href="{{ page.next.url | relative_url }}"><span>Newer post</span>{{ page.next.title }}</a>
+  {% endif %}
+</nav>

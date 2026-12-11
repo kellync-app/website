@@ -1,0 +1,25 @@
+---
+layout: default
+title: Blog topics
+permalink: /blog/tags/
+---
+<header class="page-head">
+  <div class="wrap">
+    <p class="back"><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
+    <h1>Blog topics</h1>
+  </div>
+</header>
+
+<section class="wrap blog-index">
+  {% for tag in site.tags %}
+    <h2 class="topic" id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>
+    <ol class="post-list compact">
+      {% for post in tag[1] %}
+        <li class="post-item">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        </li>
+      {% endfor %}
+    </ol>
+  {% endfor %}
+</section>

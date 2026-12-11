@@ -1,0 +1,53 @@
+# ------------------------------------------------------------
+# Site settings for kellyncarlson.com
+# After changing this file, GitHub rebuilds the site in about a minute.
+# ------------------------------------------------------------
+
+title: Kellyn Carlson
+tagline: Educator, coach, mentor
+description: >-
+  Kellyn Carlson is the Entrepreneurship Pathway Coordinator and an assistant
+  water polo and swim coach at St. John Bosco High School in Bellflower, California.
+url: "https://www.kellyncarlson.com"
+author: Kellyn Carlson
+lang: en_US
+timezone: America/Los_Angeles
+
+# Your GitHub account and the name of this site's repository.
+# The "Write a post" page (/write/) uses these to open the GitHub editor.
+github_repo: kellync-app/website
+github_branch: main
+
+# Blog post addresses look like /blog/2026/12/my-post-title/
+permalink: /blog/:year/:month/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+feed:
+  path: blog/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/og-default.png
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - templates/
+  - Gemfile
+  - Gemfile.lock

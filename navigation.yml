@@ -1,0 +1,13 @@
+# The links in the top menu, in order.
+- title: About
+  url: /about/
+- title: Education
+  url: /education/
+- title: Student work
+  url: /student-work/
+- title: Resume
+  url: /resume/
+- title: Athletics
+  url: /athletics/
+- title: Blog
+  url: /blog/
