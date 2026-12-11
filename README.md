@@ -54,3 +54,4 @@ Open the file in `_posts`, click the pencil icon to edit or the **...** menu to 
 ## Where things live
 - Domain: registered at Squarespace (DNS points to GitHub Pages)
 - Hosting: GitHub Pages, from the `main` branch of this repository
+
