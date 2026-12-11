@@ -228,7 +228,7 @@ h1, h2, h3, h4 {
 /* ---------- Posts ---------- */
 
 .post-body { font-family: var(--serif); font-size: 1.15rem; line-height: 1.72; }
-.post-cover { margin: 0 0 2rem; max-width: 52rem !important; }
+.post-cover { margin: 0 0 2rem; max-width: 36   rem !important; }
 .post-cover img { margin: 0; width: 100%; }
 
 .post-nav {
