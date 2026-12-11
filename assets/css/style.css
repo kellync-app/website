@@ -91,18 +91,21 @@ h1, h2, h3, h4 {
 .hero { border-bottom: 1px solid var(--line); }
 .hero-inner { padding-block: clamp(3rem, 8vw, 5.5rem); }
 .hero.has-photo .hero-inner {
-  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: center;
 }
 .hero-text { max-width: 44rem; }
 .hero-name { font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 0.9rem; }
 .hero-roles { font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.5rem); line-height: 1.35; color: var(--accent); margin: 0 0 1.1rem; }
 .hero-lede { font-size: 1.2rem; color: var(--ink); margin: 0 0 2rem; max-width: 38rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
-.hero-photo { width: 100%; max-width: 22rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; justify-self: end; }
+.hero-photo {
+  width: 100%; max-width: 13rem; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%;
+  border-radius: 50%; border: 1px solid var(--line); justify-self: end;
+}
 @media (max-width: 760px) {
   .hero.has-photo .hero-inner { grid-template-columns: 1fr; }
   .hero-visual { order: -1; }
-  .hero-photo { max-width: 12rem; }
+  .hero-photo { max-width: 9rem; justify-self: start; }
 }
 
 /* ---------- Buttons ---------- */

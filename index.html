@@ -1,29 +1,74 @@
 ---
 layout: default
-title: Blog
-description: Thoughts on teaching, coaching and education by Kellyn Carlson.
-permalink: /blog/
+title: Kellyn Carlson
+description: Educator, coach and mentor. Entrepreneurship Pathway Coordinator and assistant water polo and swim coach at St. John Bosco High School.
+redirect_from:
+  - /home
+  - /home/
 ---
-<header class="page-head">
-  <div class="wrap">
-    <h1>Blog</h1>
-    <p class="lede">Thoughts on teaching, coaching and education.</p>
-  </div>
-</header>
+{% assign photo = false %}
+{% for file in site.static_files %}
+  {% if file.path == '/assets/images/headshot.jpg' %}{% assign photo = '/assets/images/headshot.jpg' %}{% endif %}
+{% endfor %}
 
-<section class="wrap blog-index">
-  {% if site.tags.size > 0 %}
-    <p class="blog-tools"><a href="{{ '/blog/tags/' | relative_url }}">Browse by topic</a> <a href="{{ '/blog/feed.xml' | relative_url }}">Subscribe with RSS</a></p>
-  {% endif %}
+<section class="hero{% if photo %} has-photo{% endif %}">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <h1 class="hero-name">Kellyn Carlson</h1>
+      <p class="hero-roles">Entrepreneurship Pathway Coordinator and coach at St.&nbsp;John&nbsp;Bosco High&nbsp;School</p>
+      <p class="hero-lede">I teach AP Business and civics, lead the school's Entrepreneurship Pathway, and coach water polo and swimming. I came to education after a career in business, and I believe every class and every team is a family.</p>
+      <p class="hero-actions">
+        <a class="button button-primary" href="{{ '/resume/' | relative_url }}">View my resume</a>
+        <a class="button button-secondary" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      </p>
+    </div>
+    {% if photo %}
+      <div class="hero-visual">
+        <img class="hero-photo" src="{{ photo | relative_url }}" alt="Kellyn Carlson">
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="roles wrap" aria-label="What I do">
+  <div class="role">
+    <h2>Educator</h2>
+    <p>Entrepreneurship Pathway Coordinator in my third year at St. John Bosco. I teach AP Business and Principles of American Democracy, and I build lessons students can see, hear, read and work through together.</p>
+    <a href="{{ '/education/' | relative_url }}">My teaching philosophy</a>
+  </div>
+  <div class="role">
+    <h2>Coach</h2>
+    <p>Assistant water polo and assistant swim coach at St. John Bosco. Athletics taught me self-determination, teamwork and responsibility to others, and I bring those lessons to every student athlete.</p>
+    <a href="{{ '/athletics/' | relative_url }}">Coaching background</a>
+  </div>
+  <div class="role">
+    <h2>Mentor</h2>
+    <p>Before teaching, I spent years in the business world. Now I use those lessons, and the ones I learned from my own coaches, to help students find their next step.</p>
+    <a href="{{ '/about/' | relative_url }}">More about me</a>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap story-inner">
+    <h2>Looking to make a difference</h2>
+    <div class="prose">
+      <p>In March of 2020, like many other people, I lost my job and was kept in near isolation by government order. Thankfully, in very short time, I was back at the beach coaching kids in open water swimming, paddling and surfing. A fuse was lit. It had been years since I last coached high school athletes, and seeing the light come on in every kid started a fire in my belly that has only grown since.</p>
+      <p>That fire led me back to coaching high school, into substitute teaching at Orange Lutheran High School, and back to school to earn my teaching credential. Today it has brought me back to St. John Bosco, where I first coached from 2008 to 2011. Thank you for taking the time to learn more about me as an educator, coach and mentor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="latest wrap" aria-labelledby="latest-title">
+  <div class="latest-head">
+    <h2 id="latest-title">From the blog</h2>
+    <a href="{{ '/blog/' | relative_url }}">All posts</a>
+  </div>
   <ol class="post-list">
-    {% for post in site.posts %}
+    {% for post in site.posts limit: 3 %}
       <li class="post-item">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 45 }}{% endif %}</p>
-        {% if post.tags.size > 0 %}
-          <p class="tag-list">{% for tag in post.tags %}<a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</p>
-        {% endif %}
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 32 }}{% endif %}</p>
       </li>
     {% endfor %}
   </ol>

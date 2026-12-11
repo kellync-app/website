@@ -15,4 +15,4 @@ I am in my third year at St. John Bosco High School in Bellflower, California, w
 
 I came to education after a lifetime in the business world. Born into a business family, I always thought that after school and athletics I would go into business, and I did. The COVID-19 pandemic brought me back to coaching and team building, and I found my true calling: using everything life has taught me to help the next generation make this a better world for all.
 
-Read more about my [teaching philosophy](/education/), my [coaching and athletic background](/athletics/), or my [resume](/resume/).
+Read more about my [teaching philosophy]({{ '/education/' | relative_url }}), my [coaching and athletic background]({{ '/athletics/' | relative_url }}), or my [resume]({{ '/resume/' | relative_url }}).
