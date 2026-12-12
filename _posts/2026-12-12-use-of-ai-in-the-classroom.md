@@ -1,7 +1,7 @@
 ---
 title: "Use of AI in the Classroom"
 tags: [Teaching, AI, Technology]
-image: /assets/images/posts/chatgpt_claude_gemini_blog_banner.jpg
+image: /assets/images/posts/chatgpt_claude_gemini_blog_banner.JPG
 ---
 
 How do you use AI in the classroom?  Everyday all I hear from my students as they're working or chatting is "ChatGTP".  They are growing, learning, and living with the development of AI.  Do they really understand how to use it?  As I listen and observe I see them not using it as a tool to take their knowledge and develop, instead they are using it as the resource to answer questions and do work with no cognitive understanding or development.  What do we do as instructors?  What do we do with AI to assist?
