@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Student work
+published: false
 intro: Projects from my students, shared with pride.
 permalink: /student-work/
 ---
